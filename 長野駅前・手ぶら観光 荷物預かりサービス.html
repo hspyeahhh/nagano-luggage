@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>長野駅前 荷物預かりサービス｜手ぶらで善光寺・長野観光</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            500: '#0284c7',
+                            600: '#0369a1',
+                            700: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+    <!-- Header -->
+    <header class="bg-white/95 backdrop-blur sticky top-0 z-50 border-b border-slate-200 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2 font-bold text-slate-900 text-base sm:text-lg">
+                <span class="bg-brand-600 text-white p-1.5 rounded-lg">
+                    <i data-lucide="luggage" class="w-5 h-5"></i>
+                </span>
+                <span>長野駅前 荷物預かり</span>
+            </a>
+            <nav class="flex items-center gap-4 text-sm font-medium">
+                <a href="#price" class="hidden sm:inline text-slate-600 hover:text-brand-600 transition">料金</a>
+                <a href="#simulator" class="hidden sm:inline text-slate-600 hover:text-brand-600 transition">料金計算</a>
+                <a href="#access" class="hidden sm:inline text-slate-600 hover:text-brand-600 transition">受け渡し場所</a>
+                <a href="#contact" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-full font-bold transition shadow-sm">
+                    予約・相談
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative bg-slate-900 text-white overflow-hidden">
+        <!--
+            実際の善光寺の写真（Wikimedia Commons）
+            ご自身で撮影された写真に差し替える場合は、src="..." のURLを変更してください。
+        -->
+        <img
+            src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Zenko-ji_Main_Hall_2018.jpg/1280px-Zenko-ji_Main_Hall_2018.jpg"
+            alt="長野・善光寺本堂"
+            class="absolute inset-0 w-full h-full object-cover object-center"
+            onerror="this.style.display='none';"
+        />
+        <div class="absolute inset-0 bg-gradient-to-b from-slate-900/55 via-slate-900/40 to-slate-900/75"></div>
+        <div class="relative max-w-5xl mx-auto px-4 sm:px-6 py-20 sm:py-28 text-center">
+            <div class="inline-flex items-center gap-2 bg-amber-400 text-slate-950 font-bold text-xs sm:text-sm px-4 py-1.5 rounded-full mb-6 shadow-md">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                長野で唯一！民泊運営の荷物預かりサービス
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight mb-5 drop-shadow">
+                長野駅前で手ぶら観光！<br>荷物預かりサービス
+            </h1>
+            <p class="text-slate-100 text-sm sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed drop-shadow">
+                重いスーツケースを預けて、善光寺や長野の街歩きを身軽に満喫。<br class="hidden sm:inline">
+                東横イン長野駅前となりの「グランディオーゼ前」でお受け渡しします。
+            </p>
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a href="#simulator" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold px-8 py-4 rounded-xl shadow-lg transition">
+                    <i data-lucide="calculator" class="w-5 h-5"></i>
+                    料金を計算する
+                </a>
+                <a href="#contact" class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white/15 hover:bg-white/25 backdrop-blur border border-white/40 text-white font-bold px-8 py-4 rounded-xl transition">
+                    <i data-lucide="calendar-check" class="w-5 h-5"></i>
+                    事前予約・お問い合わせ
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Section -->
+    <section id="price" class="py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-12">
+            <span class="text-brand-600 font-bold text-sm tracking-wider uppercase">PRICE</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">わかりやすい料金プラン</h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200 flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mb-4">
+                    <i data-lucide="luggage" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">スーツケース</h3>
+                <p class="text-3xl font-black text-brand-600 mb-1">1,200<span class="text-base font-bold text-slate-600">円</span></p>
+                <p class="text-xs text-slate-500">1日 / 1個（税込）</p>
+                <p class="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full mt-4">延長は1日につき半額（600円）</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200 flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-brand-50 text-brand-600 rounded-2xl flex items-center justify-center mb-4">
+                    <i data-lucide="briefcase" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">バッグ・リュック</h3>
+                <p class="text-3xl font-black text-brand-600 mb-1">800<span class="text-base font-bold text-slate-600">円</span></p>
+                <p class="text-xs text-slate-500">1日 / 1個（税込）</p>
+                <p class="text-xs font-bold text-amber-700 bg-amber-50 px-3 py-1 rounded-full mt-4">延長は1日につき半額（400円）</p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-7 shadow-sm border border-slate-200 flex flex-col items-center text-center">
+                <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center mb-4">
+                    <i data-lucide="car" class="w-7 h-7"></i>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">引き取りオプション</h3>
+                <p class="text-3xl font-black text-amber-600 mb-1">+1,500<span class="text-base font-bold text-slate-600">円</span></p>
+                <p class="text-xs text-slate-500">1回あたり（税込）</p>
+                <p class="text-xs text-slate-600 mt-4">ご指定の場所までお荷物を取りに伺います</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Price Simulator Section -->
+    <section id="simulator" class="py-16 sm:py-20 bg-white border-y border-slate-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="text-brand-600 font-bold text-sm tracking-wider uppercase">SIMULATOR</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">かんたん料金シミュレーション</h2>
+            </div>
+
+            <div class="bg-slate-50 rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm space-y-6">
+                <div class="flex items-center justify-between gap-4">
+                    <div>
+                        <p class="font-bold text-slate-900">スーツケース</p>
+                        <p class="text-xs text-slate-500">1,200円/日（延長600円/日）</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="changeCount('suitcase', -1)" class="w-10 h-10 rounded-full border border-slate-300 bg-white hover:bg-slate-100 font-bold text-lg flex items-center justify-center transition">-</button>
+                        <span id="suitcaseCount" class="w-8 text-center font-bold text-lg">1</span>
+                        <button type="button" onclick="changeCount('suitcase', 1)" class="w-10 h-10 rounded-full border border-slate-300 bg-white hover:bg-slate-100 font-bold text-lg flex items-center justify-center transition">+</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-4 pt-4 border-t border-slate-200">
+                    <div>
+                        <p class="font-bold text-slate-900">バッグ・リュック</p>
+                        <p class="text-xs text-slate-500">800円/日（延長400円/日）</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="changeCount('bag', -1)" class="w-10 h-10 rounded-full border border-slate-300 bg-white hover:bg-slate-100 font-bold text-lg flex items-center justify-center transition">-</button>
+                        <span id="bagCount" class="w-8 text-center font-bold text-lg">0</span>
+                        <button type="button" onclick="changeCount('bag', 1)" class="w-10 h-10 rounded-full border border-slate-300 bg-white hover:bg-slate-100 font-bold text-lg flex items-center justify-center transition">+</button>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-4 pt-4 border-t border-slate-200">
+                    <div>
+                        <p class="font-bold text-slate-900">お預かり日数</p>
+                        <p class="text-xs text-slate-500">2日目以降は1日につき半額</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="changeCount('days', -1)" class="w-10 h-10 rounded-full border border-slate-300 bg-white hover:bg-slate-100 font-bold text-lg flex items-center justify-center transition">-</button>
+                        <span id="daysCount" class="w-8 text-center font-bold text-lg">1</span>
+                        <button type="button" onclick="changeCount('days', 1)" class="w-10 h-10 rounded-full border border-slate-300 bg-white hover:bg-slate-100 font-bold text-lg flex items-center justify-center transition">+</button>
+                    </div>
+                </div>
+
+                <div class="pt-4 border-t border-slate-200">
+                    <label class="flex items-center gap-3 p-4 rounded-2xl bg-white border border-slate-200 cursor-pointer hover:border-brand-500 transition">
+                        <input id="pickupCheck" type="checkbox" onchange="calculateTotal()" class="w-5 h-5 accent-brand-600">
+                        <div>
+                            <p class="font-bold text-slate-900 text-sm">引き取りサービスを利用する（+1,500円）</p>
+                            <p class="text-xs text-slate-500">ご指定の場所まで取りに伺います</p>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="bg-slate-900 text-white rounded-2xl p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <p class="text-xs text-slate-300 font-medium">概算合計金額（税込）</p>
+                        <p id="totalPrice" class="text-3xl font-black text-amber-400">1,200円</p>
+                        <p id="priceBreakdown" class="text-xs text-slate-300 mt-1">内訳：スーツケース1個 × 1日</p>
+                    </div>
+                    <button type="button" onclick="applyToForm()" class="inline-flex items-center justify-center gap-2 bg-brand-500 hover:bg-brand-400 text-white font-bold px-6 py-3.5 rounded-xl transition shrink-0">
+                        <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        この内容で予約フォームへ反映
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Access / Map Section -->
+    <section id="access" class="py-16 sm:py-20 max-w-5xl mx-auto px-4 sm:px-6">
+        <div class="text-center mb-10">
+            <span class="text-brand-600 font-bold text-sm tracking-wider uppercase">ACCESS</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1">受け渡し場所</h2>
+        </div>
+
+        <div class="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden grid grid-cols-1 md:grid-cols-2">
+            <div class="p-6 sm:p-8 flex flex-col justify-center">
+                <div class="inline-flex items-center gap-2 text-brand-600 font-bold text-sm mb-3">
+                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                    長野駅すぐ近く
+                </div>
+                <h3 class="text-xl sm:text-2xl font-bold text-slate-900 mb-3">東横イン長野駅前 隣<br>グランディオーゼ前</h3>
+                <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                    長野駅（善光寺口・東口）からアクセスしやすい分かりやすい目印です。ご予約確定後、当日の具体的な待ち合わせ方法をご案内いたします。
+                </p>
+                <a href="https://www.google.com/maps/search/?api=1&query=東横イン長野駅前+グランディオーゼ" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 text-white font-bold px-6 py-3 rounded-xl transition w-full sm:w-auto">
+                    <i data-lucide="navigation" class="w-4 h-4"></i>
+                    Googleマップで開く
+                </a>
+            </div>
+            <div class="min-h-[280px] bg-slate-100">
+                <iframe
+                    class="w-full h-full border-0 min-h-[280px]"
+                    loading="lazy"
+                    referrerpolicy="no-referrer-when-downgrade"
+                    src="https://maps.google.com/maps?q=東横イン長野駅前&t=&z=16&ie=UTF8&iwloc=&output=embed">
+                </iframe>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact / Reservation Form (GAS Connected) -->
+    <section id="contact" class="py-16 sm:py-20 bg-slate-100 border-t border-slate-200">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-10">
+                <span class="text-brand-600 font-bold text-sm tracking-wider uppercase">RESERVATION & INQUIRY</span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 mt-1 mb-3">事前予約・お問い合わせ</h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    下記フォームより送信いただくと、担当者へメール通知＆管理シートへ自動登録されます。
+                </p>
+            </div>
+
+            <form id="reservationForm" onsubmit="handleFormSubmit(event)" class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 space-y-6">
+                <!-- 1. 問合せ・予約（プルダウン） -->
+                <div>
+                    <label for="inquiryType" class="block text-sm font-bold text-slate-700 mb-2">
+                        ご用件 <span class="text-red-500">*</span>
+                    </label>
+                    <select id="inquiryType" required class="w-full border border-slate-300 rounded-xl px-4 py-3 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                        <option value="">選択してください</option>
+                        <option value="予約">荷物預かりの予約</option>
+                        <option value="お問い合わせ">お問い合わせ</option>
+                    </select>
+                </div>
+
+                <!-- 2. お名前 -->
+                <div>
+                    <label for="guestName" class="block text-sm font-bold text-slate-700 mb-2">
+                        お名前 <span class="text-red-500">*</span>
+                    </label>
+                    <input type="text" id="guestName" required placeholder="例：長野 太郎" class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                </div>
+
+                <!-- 3. 電話番号 & 4. メールアドレス -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="guestPhone" class="block text-sm font-bold text-slate-700 mb-2">
+                            電話番号 <span class="text-red-500">*</span>
+                        </label>
+                        <input type="tel" id="guestPhone" required placeholder="例：090-1234-5678" class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                    </div>
+                    <div>
+                        <label for="guestEmail" class="block text-sm font-bold text-slate-700 mb-2">
+                            メールアドレス <span class="text-red-500">*</span>
+                        </label>
+                        <input type="email" id="guestEmail" required placeholder="例：example@email.com" class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- 5. 荷物預け予定日（複数追加可能） -->
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="block text-sm font-bold text-slate-700">
+                            荷物預け予定日 <span class="text-red-500">*</span>
+                        </label>
+                        <button type="button" onclick="addDateField()" class="inline-flex items-center gap-1 text-xs font-bold text-brand-600 hover:text-brand-700 bg-brand-50 hover:bg-brand-100 px-3 py-1.5 rounded-full transition">
+                            <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                            日程を追加
+                        </button>
+                    </div>
+                    <div id="dateFieldsContainer" class="space-y-2.5">
+                        <div class="flex items-center gap-2 date-field-row">
+                            <input type="date" name="dropDates" required onchange="calculateFormTotal()" class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                        </div>
+                    </div>
+                    <p class="text-xs text-slate-500 mt-1.5">※連泊や別日でのご利用がある場合は「日程を追加」ボタンで増やせます。</p>
+                </div>
+
+                <!-- 6. 荷物の個数（スーツケース・バッグの2問） -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div>
+                        <label for="suitcaseCountSelect" class="block text-sm font-bold text-slate-700 mb-2">
+                            スーツケースの個数 <span class="text-red-500">*</span>
+                        </label>
+                        <select id="suitcaseCountSelect" required onchange="calculateFormTotal()" class="w-full border border-slate-300 rounded-xl px-4 py-3 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            <option value="0個">0個</option>
+                            <option value="1個" selected>1個</option>
+                            <option value="2個">2個</option>
+                            <option value="3個">3個</option>
+                            <option value="4個">4個</option>
+                            <option value="5個以上">5個以上（フリーテキストに記入）</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="bagCountSelect" class="block text-sm font-bold text-slate-700 mb-2">
+                            バッグ・リュックの個数 <span class="text-red-500">*</span>
+                        </label>
+                        <select id="bagCountSelect" required onchange="calculateFormTotal()" class="w-full border border-slate-300 rounded-xl px-4 py-3 bg-white focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                            <option value="0個" selected>0個</option>
+                            <option value="1個">1個</option>
+                            <option value="2個">2個</option>
+                            <option value="3個">3個</option>
+                            <option value="4個">4個</option>
+                            <option value="5個以上">5個以上（フリーテキストに記入）</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 7. 引き取りサービスの有無（ラジオボタン） -->
+                <div>
+                    <span class="block text-sm font-bold text-slate-700 mb-2">
+                        引き取りサービスの有無（+1,500円） <span class="text-red-500">*</span>
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-300 hover:border-brand-500 cursor-pointer transition">
+                            <input id="pickupYes" type="radio" name="pickupService" value="あり（+1,500円）" required onchange="togglePickupAddress()" class="w-4 h-4 accent-brand-600">
+                            <span class="text-sm font-medium text-slate-800">あり（+1,500円）</span>
+                        </label>
+                        <label class="flex items-center gap-3 p-3.5 rounded-xl border border-slate-300 hover:border-brand-500 cursor-pointer transition">
+                            <input id="pickupNo" type="radio" name="pickupService" value="なし（持ち込み）" required onchange="togglePickupAddress()" class="w-4 h-4 accent-brand-600">
+                            <span class="text-sm font-medium text-slate-800">なし（持ち込み）</span>
+                        </label>
+                    </div>
+                    <!-- 引き取りサービス「あり」の場合に表示される任意住所欄 -->
+                    <div id="pickupAddressContainer" class="hidden mt-3">
+                        <label for="pickupAddress" class="block text-sm font-bold text-slate-700 mb-2">
+                            引き渡し場所の住所 <span class="text-xs font-normal text-slate-500">（任意）</span>
+                        </label>
+                        <input type="text" id="pickupAddress" placeholder="例：長野県長野市南千歳1-1-1 ○○ホテル ロビー前" class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                    </div>
+                </div>
+
+                <!-- 8. フリーテキスト -->
+                <div>
+                    <label for="freeText" class="block text-sm font-bold text-slate-700 mb-2">
+                        その他ご要望・ご質問（フリーテキスト）
+                    </label>
+                    <textarea id="freeText" rows="4" placeholder="スーツケース・バッグの内訳、受け渡し希望時間、ご質問などがあればご記入ください。" class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none resize-y"></textarea>
+                </div>
+
+                <!-- 概算合計金額の表示ボックス -->
+                <div class="bg-brand-50 border border-brand-200 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                        <p class="text-xs font-bold text-brand-700">ご予約内容の概算合計金額（税込）</p>
+                        <p id="formPriceBreakdown" class="text-xs text-slate-600 mt-1">内訳：スーツケース1個 × 1日</p>
+                    </div>
+                    <p id="formTotalPrice" class="text-3xl font-black text-brand-700">1,200円</p>
+                </div>
+
+                <!-- Submit Button -->
+                <button id="submitBtn" type="submit" class="w-full inline-flex items-center justify-center gap-2 bg-brand-600 hover:bg-brand-700 disabled:bg-slate-400 text-white font-bold text-base py-4 rounded-xl shadow-md transition">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                    <span id="submitBtnText">この内容で送信する</span>
+                </button>
+
+                <!-- Result Notice -->
+                <div id="formNotice" class="hidden text-center text-sm font-bold rounded-xl p-4"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Minpaku PR / Airbnb Section -->
+    <section class="py-16 sm:py-20 bg-white border-t border-slate-200">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6">
+            <div class="bg-gradient-to-br from-slate-900 via-brand-900 to-slate-800 text-white rounded-3xl p-8 sm:p-10 shadow-xl flex flex-col md:flex-row items-center justify-between gap-8">
+                <div class="text-center md:text-left">
+                    <span class="inline-block bg-amber-400 text-slate-950 font-bold text-xs px-3 py-1 rounded-full mb-3">
+                        当社運営の民泊施設
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-black leading-snug mb-3">
+                        善光寺から一番近い民泊<br class="hidden sm:inline">「ビラ大門」
+                    </h2>
+                    <p class="text-slate-200 text-sm sm:text-base leading-relaxed max-w-xl">
+                        善光寺まで徒歩2分・バス停目の前・最大3名様まで宿泊可能！<br class="hidden sm:inline">
+                        長野エリアで唯一、チェックイン前後の荷物預かりにも対応した便利な宿です。ご宿泊の予約はAirbnb・Booking.comからどうぞ。
+                    </p>
+                </div>
+                <div class="shrink-0 w-full md:w-auto flex flex-col gap-3">
+                    <a href="https://www.airbnb.jp/rooms/1736663821177633954?adults=1&s=67&unique_share_id=91d40c37-8965-4ea2-a2ac-a2e35408cbe8" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-rose-500 hover:bg-rose-400 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg transition">
+                        <i data-lucide="home" class="w-5 h-5"></i>
+                        Airbnbでお部屋を見る
+                    </a>
+                    <a href="https://www.booking.com/Share-lVgVR8" target="_blank" rel="noopener noreferrer" class="w-full md:w-auto inline-flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold text-base px-8 py-4 rounded-xl shadow-lg transition">
+                        <i data-lucide="bed-double" class="w-5 h-5"></i>
+                        Booking.comで予約する
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 text-slate-400 py-8 text-center text-xs sm:text-sm">
+        <p>© 長野駅前 荷物預かりサービス</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // ▼ここにGoogle Apps Script（GAS）で発行したウェブアプリURLを貼り付けてください
+        const GAS_WEBAPP_URL = "";
+
+        const state = { suitcase: 1, bag: 0, days: 1 };
+
+        function changeCount(type, delta) {
+            if (type === 'days') {
+                state.days = Math.max(1, state.days + delta);
+            } else {
+                state[type] = Math.max(0, state[type] + delta);
+            }
+            document.getElementById('suitcaseCount').textContent = state.suitcase;
+            document.getElementById('bagCount').textContent = state.bag;
+            document.getElementById('daysCount').textContent = state.days;
+            calculateTotal();
+        }
+
+        function calculateTotal() {
+            const pickup = document.getElementById('pickupCheck').checked;
+            const extDays = Math.max(0, state.days - 1);
+
+            const suitcaseTotal = state.suitcase * (1200 + extDays * 600);
+            const bagTotal = state.bag * (800 + extDays * 400);
+            const pickupTotal = pickup ? 1500 : 0;
+
+            const total = suitcaseTotal + bagTotal + pickupTotal;
+            document.getElementById('totalPrice').textContent = `${total.toLocaleString()}円`;
+
+            const parts = [];
+            if (state.suitcase > 0) parts.push(`スーツケース${state.suitcase}個`);
+            if (state.bag > 0) parts.push(`バッグ${state.bag}個`);
+            let breakdown = parts.length > 0 ? `内訳：${parts.join('・')} × ${state.days}日` : '荷物を選んでください';
+            if (pickup) breakdown += ' ＋ 引き取り1,500円';
+            document.getElementById('priceBreakdown').textContent = breakdown;
+        }
+
+        function addDateField() {
+            const container = document.getElementById('dateFieldsContainer');
+            const row = document.createElement('div');
+            row.className = 'flex items-center gap-2 date-field-row';
+            row.innerHTML = `
+                <input type="date" name="dropDates" required onchange="calculateFormTotal()" class="w-full border border-slate-300 rounded-xl px-4 py-3 focus:ring-2 focus:ring-brand-500 focus:border-brand-500 outline-none">
+                <button type="button" onclick="this.parentElement.remove(); calculateFormTotal();" class="shrink-0 w-11 h-11 flex items-center justify-center rounded-xl border border-slate-200 bg-slate-50 hover:bg-red-50 hover:text-red-600 hover:border-red-200 text-slate-500 transition" aria-label="日程を削除">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                </button>
+            `;
+            container.appendChild(row);
+            lucide.createIcons();
+            calculateFormTotal();
+        }
+
+        function applyToForm() {
+            const suitcaseSelect = document.getElementById('suitcaseCountSelect');
+            suitcaseSelect.value = state.suitcase >= 5 ? '5個以上' : `${state.suitcase}個`;
+
+            const bagSelect = document.getElementById('bagCountSelect');
+            bagSelect.value = state.bag >= 5 ? '5個以上' : `${state.bag}個`;
+
+            const pickup = document.getElementById('pickupCheck').checked;
+            document.getElementById(pickup ? 'pickupYes' : 'pickupNo').checked = true;
+            togglePickupAddress();
+
+            const freeText = document.getElementById('freeText');
+            const totalText = document.getElementById('totalPrice').textContent;
+            freeText.value = `【見積内容】スーツケース${state.suitcase}個 / バッグ${state.bag}個 / ${state.days}日間 / 引き取り:${pickup ? 'あり' : 'なし'}（概算 ${totalText}）\n`;
+
+            calculateFormTotal();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function togglePickupAddress() {
+            const isPickupYes = document.getElementById('pickupYes').checked;
+            const container = document.getElementById('pickupAddressContainer');
+            if (isPickupYes) {
+                container.classList.remove('hidden');
+            } else {
+                container.classList.add('hidden');
+                document.getElementById('pickupAddress').value = '';
+            }
+            calculateFormTotal();
+        }
+
+        function parseCountSelect(val) {
+            if (!val) return 0;
+            const num = parseInt(val, 10);
+            return isNaN(num) ? 0 : num;
+        }
+
+        function calculateFormTotal() {
+            const dateInputs = document.querySelectorAll('input[name="dropDates"]');
+            const days = Math.max(1, dateInputs.length);
+            const extDays = Math.max(0, days - 1);
+
+            const suitcaseVal = document.getElementById('suitcaseCountSelect').value;
+            const bagVal = document.getElementById('bagCountSelect').value;
+            const suitcases = parseCountSelect(suitcaseVal);
+            const bags = parseCountSelect(bagVal);
+            const pickupYes = document.getElementById('pickupYes').checked;
+
+            const total = suitcases * (1200 + extDays * 600)
+                        + bags * (800 + extDays * 400)
+                        + (pickupYes ? 1500 : 0);
+
+            document.getElementById('formTotalPrice').textContent = `${total.toLocaleString()}円`;
+
+            const parts = [];
+            if (suitcases > 0) parts.push(`スーツケース${suitcases}個`);
+            if (bags > 0) parts.push(`バッグ${bags}個`);
+            let breakdown = parts.length > 0 ? `内訳：${parts.join('・')} × ${days}日` : '荷物の個数を選択してください';
+            if (pickupYes) breakdown += ' ＋ 引き取り1,500円';
+            if (suitcaseVal === '5個以上' || bagVal === '5個以上') {
+                breakdown += '（5個以上の分は別途お見積もり）';
+            }
+            document.getElementById('formPriceBreakdown').textContent = breakdown;
+        }
+
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const notice = document.getElementById('formNotice');
+            const submitBtn = document.getElementById('submitBtn');
+            const submitBtnText = document.getElementById('submitBtnText');
+
+            const dropDates = Array.from(document.querySelectorAll('input[name="dropDates"]'))
+                .map(input => input.value)
+                .filter(Boolean)
+                .join('、');
+
+            const suitcaseVal = document.getElementById('suitcaseCountSelect').value;
+            const bagVal = document.getElementById('bagCountSelect').value;
+            const pickupVal = (document.querySelector('input[name="pickupService"]:checked') || {}).value || '';
+            const pickupAddr = document.getElementById('pickupAddress').value.trim();
+            const estimatedTotal = document.getElementById('formTotalPrice').textContent;
+
+            const payload = {
+                inquiryType: document.getElementById('inquiryType').value,
+                name: document.getElementById('guestName').value,
+                phone: document.getElementById('guestPhone').value,
+                email: document.getElementById('guestEmail').value,
+                dropDate: dropDates,
+                suitcaseCount: suitcaseVal,
+                bagCount: bagVal,
+                luggageCount: `スーツケース:${suitcaseVal} / バッグ:${bagVal}`,
+                pickupService: pickupAddr ? `${pickupVal}（住所：${pickupAddr}）` : pickupVal,
+                pickupAddress: pickupAddr,
+                estimatedTotal: estimatedTotal,
+                freeText: document.getElementById('freeText').value
+            };
+
+            // GAS URLが未設定の場合はデモ確認表示
+            if (!GAS_WEBAPP_URL) {
+                notice.className = "text-center text-sm font-bold text-amber-800 bg-amber-50 border border-amber-200 rounded-xl p-4";
+                notice.innerHTML = "入力内容を受け取りました！（デモ表示）<br>実際のメール送信＆スプレッドシート保存を行うには、コード内の <code>GAS_WEBAPP_URL</code> にGoogle Apps ScriptのURLを設定してください。";
+                notice.classList.remove('hidden');
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtnText.textContent = "送信中...";
+
+            try {
+                await fetch(GAS_WEBAPP_URL, {
+                    method: "POST",
+                    mode: "no-cors",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                notice.className = "text-center text-sm font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-4";
+                notice.textContent = "送信が完了しました！スプレッドシートへの登録とメール通知を行いました。担当者からのご連絡をお待ちください。";
+                notice.classList.remove('hidden');
+                document.getElementById('reservationForm').reset();
+                togglePickupAddress();
+            } catch (err) {
+                notice.className = "text-center text-sm font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl p-4";
+                notice.textContent = "送信に失敗しました。時間をおいて再度お試しください。";
+                notice.classList.remove('hidden');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtnText.textContent = "この内容で送信する";
+            }
+        }
+
+        calculateTotal();
+        calculateFormTotal();
+    </script>
+</body>
+</html>
